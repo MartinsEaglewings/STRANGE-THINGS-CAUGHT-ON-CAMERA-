@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Martins DeMatrix</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #090979, #00d4ff, #7b2ff7);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 95%;
+    max-width: 900px;
+    padding: 30px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    text-align: center;
+    animation: fadeIn 1s ease;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg,#fff,#00ffff,#ffd700);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.message {
+    font-size: 1.1rem;
+    margin: 20px auto;
+}
+
+.buttons button {
+    padding: 15px 30px;
+    margin: 10px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    color: white;
+    transition: .3s;
+}
+
+.sponsor {
+    background: linear-gradient(45deg,#ff512f,#dd2476);
+}
+
+.watch {
+    background: linear-gradient(45deg,#00c6ff,#0072ff);
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+#videoArea {
+    display: none;
+    margin-top: 25px;
+}
+
+video {
+    width: 100%;
+    border-radius: 20px;
+    background: black;
+}
+
+.loading {
+    display:none;
+    margin:20px;
+}
+
+.spinner {
+    width:50px;
+    height:50px;
+    border:5px solid rgba(255,255,255,.3);
+    border-top:5px solid white;
+    border-radius:50%;
+    margin:auto;
+    animation:spin 1s linear infinite;
+}
+
+.thanks {
+    display:none;
+    color:#00ff99;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+.error {
+    display:none;
+    margin-top:20px;
+    padding:20px;
+    background:rgba(255,0,0,.2);
+    border-radius:15px;
+}
+
+.retry {
+    margin-top:10px;
+    background:#ff4757;
+}
+
+@keyframes spin {
+    to {transform:rotate(360deg);}
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(30px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+@media(max-width:600px){
+    h1 {
+        font-size:2rem;
+    }
+
+    .container {
+        padding:20px;
+    }
+
+    button {
+        width:90%;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+<h1>Martins DeMatrix</h1>
+
+<div id="welcome">
+<p class="message">
+To learn more and support Martins DeMatrix, you may visit our sponsor before watching the video.
+</p>
+
+<div class="buttons">
+
+<button class="sponsor" onclick="visitSponsor()">
+Visit Sponsor
+</button>
+
+<button class="watch" onclick="playVideo()">
+Watch Video
+</button>
+
+</div>
+</div>
+
+
+<div class="thanks" id="thanks">
+Thank you for supporting Martins DeMatrix!
+</div>
+
+
+<div class="loading" id="loading">
+<div class="spinner"></div>
+<p>Preparing video...</p>
+</div>
+
+
+<div id="videoArea">
+
+<video id="videoPlayer" controls controlsList="nodownload" playsinline>
+
+<source src="Rarecam.mp4" type="video/mp4">
+
+Your browser does not support video playback.
+
+</video>
+
+</div>
+
+
+<div class="error" id="errorBox">
+
+<h3>Video Not Found</h3>
+
+<p>
+The file Rarecam.mp4 could not be loaded.
+Please make sure it is in the same folder as this HTML file.
+</p>
+
+<button class="retry" onclick="retryVideo()">
+Retry
+</button>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+const video = document.getElementById("videoPlayer");
+const videoArea = document.getElementById("videoArea");
+const loading = document.getElementById("loading");
+const errorBox = document.getElementById("errorBox");
+const thanks = document.getElementById("thanks");
+
+
+function visitSponsor(){
+
+window.open(
+"https://omg10.com/4/11268369",
+"_blank"
+);
+
+thanks.style.display="block";
+
+}
+
+
+
+function playVideo(){
+
+videoArea.style.display="block";
+loading.style.display="block";
+
+video.load();
+
+video.oncanplay = function(){
+
+loading.style.display="none";
+
+video.play().catch(()=>{
+
+console.log("Autoplay blocked. User can press play.");
+
+});
+
+};
+
+
+video.onerror=function(){
+
+loading.style.display="none";
+videoArea.style.display="none";
+errorBox.style.display="block";
+
+};
+
+}
+
+
+
+function retryVideo(){
+
+errorBox.style.display="none";
+
+playVideo();
+
+}
+
+
+
+// Enable picture-in-picture if browser supports it
+
+video.addEventListener(
+"dblclick",
+()=>{
+
+if(document.pictureInPictureEnabled){
+
+video.requestPictureInPicture();
+
+}
+
+}
+
+);
+
+
+</script>
+
+</body>
+</html>
